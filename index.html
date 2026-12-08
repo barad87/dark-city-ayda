@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <meta name="theme-color" content="#07111d">
+
+  <title>DARK CITY</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- محیط سه‌بعدی بازی -->
+  <div id="game"></div>
+
+  <!-- نوار بالایی -->
+  <header class="topbar">
+    <div class="brand">
+      DARK <span>CITY</span>
+    </div>
+
+    <div class="status">
+      داستان AYDA | جهان‌باز
+    </div>
+
+    <button id="mapToggle">
+      نقشه M
+    </button>
+  </header>
+
+  <!-- مأموریت فعلی -->
+  <section class="mission-card">
+
+    <div class="small-title">
+      مأموریت فعلی
+    </div>
+
+    <h2 id="missionTitle">
+      آخرین دیدار
+    </h2>
+
+    <p id="missionText">
+      به نشان زرد برو و طاها را پیدا کن.
+    </p>
+
+    <div id="progressText">
+      مرحله ۱ از ۶
+    </div>
+
+  </section>
+
+  <!-- نقشه کوچک -->
+  <section class="map-card">
+
+    <div class="small-title">
+      نقشه شهر
+    </div>
+
+    <canvas
+      id="miniMap"
+      width="190"
+      height="150">
+    </canvas>
+
+    <div class="map-legend">
+      ● ایدا | ★ مأموریت | ■ صندوق
+    </div>
+
+  </section>
+
+  <!-- وضعیت سلامتی و بقا -->
+  <section class="survival-hud">
+
+    <div>
+      ❤️ سلامتی:
+      <b id="healthValue">100</b>
+    </div>
+
+    <div class="meter">
+      <div id="healthBar"></div>
+    </div>
+
+    <div>
+      🍗 گرسنگی:
+      <b id="hungerValue">100</b>
+    </div>
+
+    <div class="meter">
+      <div id="hungerBar"></div>
+    </div>
+
+    <div>
+      🔦 باتری:
+      <b id="batteryValue">100</b>
+    </div>
+
+    <div class="meter">
+      <div id="batteryBar"></div>
+    </div>
+
+    <div id="flashlightState">
+      چراغ‌قوه: خاموش
+    </div>
+
+    <button id="inventoryToggle">
+      🎒 کوله‌پشتی (I)
+    </button>
+
+  </section>
+
+  <!-- کوله پشتی -->
+  <section
+    id="inventoryPanel"
+    class="inventory-panel hidden">
+
+    <h2>🎒 کوله‌پشتی ایدا</h2>
+
+    <div id="inventoryList">
+      🍎 غذا: 0
+      <br>
+      🔋 باتری: 0
+      <br>
+      🗝️ کلید: 0
+      <br>
+      ⚙️ قطعات انرژی: 0
+    </div>
+
+    <hr>
+
+    <p id="sideQuestStatus">
+      مأموریت فرعی: پیدا کردن ۳ صندوق
+    </p>
+
+    <button id="eatButton">
+      🍎 خوردن غذا
+    </button>
+
+    <button id="batteryButton">
+      🔋 شارژ چراغ‌قوه
+    </button>
+
+    <button id="closeInventory">
+      بستن
+    </button>
+
+  </section>
+
+  <!-- نشانه وسط صفحه -->
+  <div id="crosshair">
+    ＋
+  </div>
+
+  <!-- دیالوگ شخصیت‌ها -->
+  <section
+    id="dialogBox"
+    class="dialog-box hidden">
+
+    <div id="speaker">
+      AYDA
+    </div>
+
+    <p id="dialogText">
+      داستان در حال شروع است...
+    </p>
+
+    <button id="continueButton">
+      ادامه
+    </button>
+
+  </section>
+
+  <!-- راهنمای کامپیوتر -->
+  <div class="desktop-help">
+    حرکت: WASD |
+    دویدن: Shift |
+    تعامل: E |
+    شلیک: F |
+    چراغ‌قوه: L |
+    نقشه: M |
+    کوله‌پشتی: I
+  </div>
+
+  <!-- کنترل‌های موبایل -->
+  <div
+    id="mobileControls"
+    class="mobile-controls">
+
+    <div class="pad">
+
+      <button data-key="w">
+        ▲
+      </button>
+
+      <div>
+        <button data-key="a">
+          ◀
+        </button>
+
+        <button data-key="s">
+          ▼
+        </button>
+
+        <button data-key="d">
+          ▶
+        </button>
+      </div>
+
+    </div>
+
+    <div class="mobile-actions">
+
+      <button id="mobileShoot">
+        انرژی
+      </button>
+
+      <button id="mobileInteract">
+        تعامل
+      </button>
+
+      <!-- دکمه چراغ قوه توسط جاوااسکریپت ساخته می‌شود -->
+
+    </div>
+
+  </div>
+
+  <!-- نقشه کامل -->
+  <section
+    id="mapScreen"
+    class="map-screen hidden">
+
+    <div class="map-header">
+
+      <h2>
+        نقشه DARK CITY
+      </h2>
+
+      <button id="closeMap">
+        بستن ✕
+      </button>
+
+    </div>
+
+    <canvas
+      id="worldMap"
+      width="760"
+      height="600">
+    </canvas>
+
+    <p>
+      صورتی: ایدا |
+      آبی: باراد |
+      زرد: مأموریت |
+      سبز: صندوق
+    </p>
+
+  </section>
+
+  <!-- پایان بازی -->
+  <section
+    id="ending"
+    class="ending hidden">
+
+    <div class="ending-card">
+
+      <div class="cake">
+        🎂
+      </div>
+
+      <h1>
+        HAPPY BIRTHDAY AYDA!
+      </h1>
+
+      <h2>
+        تولدت مبارک AYDA
+      </h2>
+
+      <p>
+        از طرف باراد و دوستانت
+      </p>
+
+      <p>
+        پایان داستان DARK CITY
+      </p>
+
+      <button id="restartButton">
+        شروع دوباره
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- موتور بازی -->
+  <script
+    type="module"
+    src="script.js">
+  </script>
+
+</body>
+</html>
+<script type="module" src="script.js"></script>

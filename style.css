@@ -1,0 +1,712 @@
+
+/* =========================================
+   1. تنظیمات عمومی
+========================================= */
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #050912;
+  color: #ffffff;
+  font-family: Tahoma, Arial, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button {
+  border: 1px solid #3b8cbd;
+  background: #10283b;
+  color: white;
+  border-radius: 9px;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+button:hover {
+  background: #174969;
+  border-color: #65caff;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* =========================================
+   2. محیط سه‌بعدی
+========================================= */
+
+#game {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+#game canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================================
+   3. نوار بالایی
+========================================= */
+
+.topbar {
+  position: fixed;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 18px;
+
+  background: linear-gradient(
+    90deg,
+    #06101ded,
+    #0b1c2bd9
+  );
+
+  border-bottom: 1px solid #24618b;
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.brand span {
+  color: #39baff;
+}
+
+.status {
+  color: #aec8da;
+  font-size: 12px;
+}
+
+/* =========================================
+   4. کارت مأموریت
+========================================= */
+
+.mission-card {
+  position: fixed;
+  z-index: 2;
+
+  top: 75px;
+  left: 15px;
+
+  width: 265px;
+  padding: 12px;
+
+  background: #071321df;
+  border: 1px solid #24618b;
+  border-radius: 12px;
+
+  backdrop-filter: blur(8px);
+}
+
+.small-title {
+  color: #4cc5ff;
+  font-size: 12px;
+}
+
+.mission-card h2 {
+  font-size: 17px;
+  margin: 9px 0;
+}
+
+.mission-card p {
+  color: #d3e2ed;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 5px 0 12px;
+}
+
+#progressText {
+  color: #9dc9e7;
+  font-size: 11px;
+}
+
+/* =========================================
+   5. نقشه کوچک
+========================================= */
+
+.map-card {
+  position: fixed;
+  z-index: 2;
+
+  top: 75px;
+  right: 15px;
+
+  width: 215px;
+  padding: 12px;
+
+  background: #071321df;
+  border: 1px solid #24618b;
+  border-radius: 12px;
+
+  backdrop-filter: blur(8px);
+}
+
+#miniMap {
+  width: 100%;
+  height: auto;
+  display: block;
+
+  margin-top: 7px;
+
+  border-radius: 7px;
+  background: #091b29;
+}
+
+.map-legend {
+  color: #9dc9e7;
+  font-size: 10px;
+  margin-top: 6px;
+}
+
+/* =========================================
+   6. سلامتی و گرسنگی
+========================================= */
+
+.survival-hud {
+  position: fixed;
+  z-index: 4;
+
+  bottom: 55px;
+  left: 12px;
+
+  width: 220px;
+  padding: 12px;
+
+  border: 1px solid #347ba5;
+  border-radius: 12px;
+
+  background: #071321ef;
+  color: white;
+
+  font-size: 12px;
+  backdrop-filter: blur(8px);
+}
+
+.survival-hud b {
+  color: #75d7ff;
+}
+
+.meter {
+  height: 7px;
+  background: #263746;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 5px 0 12px;
+}
+
+.meter div {
+  height: 100%;
+  width: 100%;
+  background: #42cf87;
+  transition: width 0.2s;
+}
+
+#hungerBar {
+  background: #e6b849;
+}
+
+#batteryBar {
+  background: #54baff;
+}
+
+#flashlightState {
+  margin-bottom: 10px;
+  color: #c9e8ff;
+}
+
+.survival-hud button {
+  width: 100%;
+}
+
+/* =========================================
+   7. کوله‌پشتی
+========================================= */
+
+.inventory-panel {
+  position: fixed;
+  z-index: 15;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: min(360px, 90%);
+  max-height: 85vh;
+  overflow-y: auto;
+
+  background: #081727f5;
+  border: 1px solid #49bafa;
+  border-radius: 15px;
+
+  padding: 22px;
+
+  box-shadow: 0 0 40px #000b;
+  line-height: 2;
+}
+
+.inventory-panel h2 {
+  color: #66ccff;
+  margin-top: 0;
+}
+
+.inventory-panel button {
+  margin: 4px;
+}
+
+#inventoryList {
+  color: #d5e9f5;
+}
+
+#sideQuestStatus {
+  color: #8ed3ff;
+  font-size: 12px;
+}
+
+.inventory-panel hr {
+  border: 0;
+  border-top: 1px solid #29465e;
+  margin: 14px 0;
+}
+
+/* =========================================
+   8. نشانه وسط صفحه
+========================================= */
+
+#crosshair {
+  position: fixed;
+  z-index: 2;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  color: #d7f4ff;
+  font-size: 23px;
+
+  text-shadow: 0 0 8px #42c8ff;
+  pointer-events: none;
+}
+
+/* =========================================
+   9. دیالوگ داستان
+========================================= */
+
+.dialog-box {
+  position: fixed;
+  z-index: 8;
+
+  bottom: 20px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: min(600px, 90%);
+
+  background: #061323f5;
+  border: 1px solid #3b9dd1;
+  border-radius: 13px;
+
+  padding: 15px 18px;
+
+  box-shadow: 0 0 30px #000b;
+  backdrop-filter: blur(10px);
+}
+
+#speaker {
+  color: #60d2ff;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+#dialogText {
+  line-height: 1.9;
+  color: #f0f7ff;
+  font-size: 14px;
+}
+
+#continueButton {
+  display: block;
+  margin-right: auto;
+  min-width: 90px;
+}
+
+/* =========================================
+   10. راهنمای کامپیوتر
+========================================= */
+
+.desktop-help {
+  position: fixed;
+  bottom: 10px;
+  left: 12px;
+
+  z-index: 2;
+
+  color: #bfd0db;
+  background: #071321d9;
+
+  padding: 8px 12px;
+  border-radius: 8px;
+
+  font-size: 11px;
+}
+
+/* =========================================
+   11. کنترل‌های موبایل
+========================================= */
+
+.mobile-controls {
+  display: none;
+
+  position: fixed;
+  z-index: 5;
+
+  bottom: 15px;
+  left: 12px;
+  right: 12px;
+
+  justify-content: space-between;
+  align-items: end;
+
+  pointer-events: none;
+}
+
+.mobile-controls button {
+  pointer-events: auto;
+
+  min-width: 48px;
+  min-height: 46px;
+
+  margin: 3px;
+  padding: 9px;
+
+  font-size: 16px;
+  touch-action: none;
+}
+
+.pad {
+  text-align: center;
+}
+
+.pad div {
+  display: flex;
+  justify-content: center;
+}
+
+.pad > button {
+  min-width: 48px;
+}
+
+.mobile-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.mobile-actions button {
+  min-width: 82px;
+  font-size: 12px;
+}
+
+/* =========================================
+   12. نقشه کامل
+========================================= */
+
+.map-screen {
+  position: fixed;
+  z-index: 10;
+
+  inset: 0;
+
+  background: #050c17f5;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 15px;
+}
+
+.map-header {
+  width: min(760px, 95%);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.map-header h2 {
+  color: #65caff;
+  font-size: 22px;
+}
+
+#worldMap {
+  width: min(760px, 95vw);
+  height: min(600px, 65vh);
+
+  background: #091b29;
+
+  border: 1px solid #3289b8;
+  border-radius: 10px;
+}
+
+.map-screen p {
+  color: #b6d9ea;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* =========================================
+   13. صفحه پایان بازی
+========================================= */
+
+.ending {
+  position: fixed;
+  z-index: 20;
+
+  inset: 0;
+
+  background: radial-gradient(
+    circle,
+    #193c58,
+    #030812 75%
+  );
+
+  display: grid;
+  place-items: center;
+}
+
+.ending-card {
+  width: min(560px, 90%);
+
+  padding: 35px 20px;
+
+  text-align: center;
+
+  border: 1px solid #58c8ff;
+  border-radius: 20px;
+
+  background: #071625ed;
+
+  box-shadow: 0 0 60px #1888bb66;
+}
+
+.ending-card h1 {
+  color: #6bd4ff;
+  font-size: clamp(22px, 5vw, 36px);
+}
+
+.ending-card h2 {
+  font-size: 25px;
+}
+
+.ending-card p {
+  color: #c9dce9;
+  line-height: 1.8;
+}
+
+.cake {
+  font-size: 65px;
+}
+
+/* =========================================
+   14. مخفی کردن پنجره‌ها
+========================================= */
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================
+   15. تنظیمات گوشی
+========================================= */
+
+@media (max-width: 700px) {
+
+  .topbar {
+    height: 48px;
+    padding: 0 9px;
+  }
+
+  .brand {
+    font-size: 17px;
+    letter-spacing: 2px;
+  }
+
+  .status {
+    display: none;
+  }
+
+  .topbar button {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+
+  .mission-card {
+    top: 57px;
+    left: 7px;
+    width: 175px;
+    padding: 9px;
+  }
+
+  .mission-card h2 {
+    font-size: 13px;
+    margin: 6px 0;
+  }
+
+  .mission-card p {
+    font-size: 10px;
+    line-height: 1.7;
+  }
+
+  .mission-card .small-title {
+    font-size: 10px;
+  }
+
+  .map-card {
+    top: 57px;
+    right: 7px;
+    width: 145px;
+    padding: 8px;
+  }
+
+  #miniMap {
+    height: 100px;
+  }
+
+  .map-legend {
+    font-size: 8px;
+  }
+
+  .survival-hud {
+    bottom: 140px;
+    left: 7px;
+    width: 160px;
+    padding: 9px;
+    font-size: 10px;
+  }
+
+  .survival-hud button {
+    padding: 7px;
+    font-size: 10px;
+  }
+
+  .meter {
+    height: 6px;
+    margin: 4px 0 9px;
+  }
+
+  .mobile-controls {
+    display: flex;
+  }
+
+  .desktop-help {
+    display: none !important;
+  }
+
+  .dialog-box {
+    bottom: 115px;
+    width: 94%;
+    padding: 10px;
+  }
+
+  #dialogText {
+    font-size: 12px;
+  }
+
+  #speaker {
+    font-size: 12px;
+  }
+
+  .dialog-box button {
+    font-size: 12px;
+  }
+
+  .map-header h2 {
+    font-size: 16px;
+  }
+
+  .ending-card {
+    padding: 25px 15px;
+  }
+
+  .ending-card h2 {
+    font-size: 20px;
+  }
+
+}
+
+/* =========================================
+   16. گوشی‌های کوچک
+========================================= */
+
+@media (max-width: 380px) {
+
+  .mission-card {
+    width: 155px;
+  }
+
+  .map-card {
+    width: 130px;
+  }
+
+  .survival-hud {
+    width: 145px;
+  }
+
+  .mobile-controls button {
+    min-width: 42px;
+    min-height: 42px;
+  }
+
+}
+
+/* =========================================
+   17. نمایشگرهای بزرگ
+========================================= */
+
+@media (min-width: 1200px) {
+
+  .mission-card {
+    width: 280px;
+  }
+
+  .map-card {
+    width: 230px;
+  }
+
+}
+
+/* =========================================
+   پایان DARK CITY CSS
+========================================= */
